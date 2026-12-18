@@ -1,0 +1,62 @@
+{
+  "manifest_version": "0.3",
+  "name": "embedding-atlas-mcp",
+  "display_name": "Embedding Atlas",
+  "version": "1.0.0",
+  "description": "Read, change and remove charts and layouts of a running Embedding Atlas view on this Mac, through the MCP server Embedding Atlas itself provides",
+  "long_description": "A local MCP server written in Swift that connects Claude to the MCP server Embedding Atlas provides for a running view. Embedding Atlas serves that server over HTTP from inside the view, which a chat cannot reach by itself; this extension is the piece that runs on your Mac and reaches it. It uses no third-party code.\n\nIt adds no tools of its own to a view. atlas_status says whether a view answers and whether a browser tab is connected. atlas_list_tools lists the tools that version of the view offers and marks the ones that change or remove. atlas_call runs the ones that only read, atlas_update the ones that create or change what the view shows, and atlas_delete the ones that remove or clear, so each has its own switch. atlas_delete needs expected_name, the present name of the chart or layout, and confirm=true; it reads the name from the view before it sends anything.\n\nEmbedding Atlas answers MCP calls from the browser page that has the view open. With no tab open there is nothing to call; with several it relays to the last one opened; a tab in the background stalls on queries and screenshots. A change lands in that tab, which may be your own screen. The view must have been started with the command line tool's MCP option. An exported site has no MCP endpoint.\n\nResults are bounded and say in their first lines what they left out. Plain text comes in windows, JSON is returned whole or refused with its size, and a screenshot is scaled to fit.\n\nThe server runs inside the macOS App Sandbox. It connects to 127.0.0.1 on the port of the view and to no other address, which the code and its tests hold because the sandbox cannot narrow a network entitlement to one address. It can start, stop or serve no view and reads no file; macOS asks for no permission. Every call is logged to ~/Library/Logs/codes.eneko.mcp/: the time, the tool, the name of the view tool or object, the outcome and the duration, never a result, a query or the value of an argument.\n\nNot affiliated with or endorsed by Apple Inc.",
+  "author": {
+    "name": "eneko-codes",
+    "url": "https://github.com/eneko-codes"
+  },
+  "license": "MIT",
+  "icon": "icon.png",
+  "keywords": [
+    "embeddings",
+    "visualization",
+    "embedding-atlas",
+    "macos"
+  ],
+  "server": {
+    "type": "binary",
+    "entry_point": "server/embedding-atlas-mcp",
+    "mcp_config": {
+      "command": "${__dirname}/server/embedding-atlas-mcp",
+      "args": [],
+      "env": {}
+    }
+  },
+  "tools": [
+    {
+      "name": "atlas_status",
+      "description": "Checks whether an Embedding Atlas view answers on this Mac at 127.0.0.1, and what state it is in. Sends the view two requests that change nothing: its metadata file, and a listing of its tools, to learn whether a browser tab is connected."
+    },
+    {
+      "name": "atlas_list_tools",
+      "description": "Lists the tools the running view offers itself (data schema, read-only SQL, charts, layouts, column styles, app state, screenshots), or reads one of them whole with name. Asks the view for its tool list, which the view answers from the browser tab that has it open."
+    },
+    {
+      "name": "atlas_call",
+      "description": "Calls one of the view's own tools that only reads (schema, read-only SQL, chart and layout specs, app state, screenshots) in the browser tab the view relays to, and returns what it answers. Changes nothing in the view. First checks that the port answers as an Embedding Atlas view."
+    },
+    {
+      "name": "atlas_update",
+      "description": "Calls one of the view's own tools that creates or changes what the view shows (a chart, a layout, the order of the layouts, the current layout, a column style) in the browser tab the view relays to, which may be the person's own screen. Setting a spec, a state, a style or an order replaces the earlier one, and the view keeps no history. First checks that the port answers as an Embedding Atlas view."
+    },
+    {
+      "name": "atlas_delete",
+      "description": "Calls one of the view's own tools that removes or clears something (a chart, a layout, a chart's state) in the browser tab the view relays to, which may be the person's own screen. This server cannot undo it, and the view keeps no history. Before sending the call it reads the object's present name from the view's own list tool (chart_list or layout_list), given the arguments of the call that the list tool takes and list_arguments, and after a removal it reads the list again to say whether the object is still there; a clear is not read back."
+    }
+  ],
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": [
+      "darwin"
+    ]
+  },
+  "homepage": "https://github.com/eneko-codes/embedding-atlas-mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eneko-codes/embedding-atlas-mcp"
+  }
+}
