@@ -3,7 +3,7 @@ import Foundation
 public enum EmbeddingAtlasMCPServer {
 
     public static let name = "embedding-atlas-mcp"
-    public static let version = "1.0.0"
+    public static let version = "2.0.0"
 
     public static func run() async {
         Diagnostics.started(version: version)
