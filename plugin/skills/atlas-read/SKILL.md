@@ -12,14 +12,13 @@ Answering what an existing Embedding Atlas shows, from its rows and from queries
 - **The Embedding Atlas MCP server** (`atlas_status`, `atlas_list_tools`, `atlas_call`, `atlas_update`, `atlas_delete`). It reaches the MCP server that Embedding Atlas itself provides for a running view on this machine, and passes that view's own tools through: schema, read-only SQL, charts, layouts, column styles, app state and screenshots. List the view's tools with `atlas_list_tools` rather than from memory, because they change between versions.
   - The view's tools exist only for a view started with the MCP option, and they run inside a browser tab that has the view open. With no tab there is nothing to call. With several tabs the view relays to the last one opened.
   - A tab that is hidden or in the background answers light calls and stalls on queries and screenshots.
-  - `atlas_call` runs the view's tools that only read; `atlas_update` runs the ones that create or change what the view shows; `atlas_delete` runs the ones that remove or clear, and needs the present name of the chart or layout as `expected_name` and `confirm=true`. The view's query tool refuses writes by itself.
-  - Each tool takes the view's port when it is not the tool's default.
+  - `atlas_call` runs the view's tools that only read; `atlas_update` runs the ones that create or change what the view shows; `atlas_delete` runs the ones that remove or clear. The view's query tool refuses writes by itself.
 - **The view's SQL endpoint** is not one of these tools. It executes whatever it is sent, writes included: send it nothing.
 - **An exported site** has no MCP server. Its dataset file sits in the site's data folder; DuckDB, a Python module in the tool's own Python, queries it with the same SQL. For screenshots or charts, that dataset file can be served again as a view.
 
 ## Procedure
 
-1. **Get connected.** Ask `atlas_status`, which also names the projection, neighbours and row-id columns, and act on what it says:
+1. **Get connected.** Ask `atlas_status` and act on what it says:
    - No view answers: starting one is not this skill's case. Say so. If his view is on another port, pass that port.
    - The view has no MCP endpoint: it has to be started again with the MCP option, which is not this skill's case either.
    - No tab has the view open: open it with whichever browser tool the session has, or ask him to, and keep that tab open and in front.

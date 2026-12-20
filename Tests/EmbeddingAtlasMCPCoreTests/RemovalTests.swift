@@ -116,7 +116,7 @@ struct RemovalTests {
         let log = LogLines()
         let handler = EmbeddingAtlasMCPServer.handler(tools: AtlasTools(connection: chart.view), log: log.append)
         _ = await handler.respond(
-            to: #"{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"atlas_delete","arguments":{"tool":"chart_remove","arguments":{"chartId":"c1"},"expected_name":"Clusters by topic"}}}"#)
+            to: #"{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}},"name":"atlas_delete","arguments":{"tool":"chart_remove","arguments":{"chartId":"c1"},"expected_name":"Clusters by topic"}}}"#)
         let ending = try #require(try JSONDecoder().decode(Value.self, from: Data(log.lines[1].utf8)).objectValue)
         #expect(ending["outcome"]?.stringValue == "failed")
         #expect(ending["objects"]?.arrayValue?.first?.objectValue?["name"]?.stringValue == "Clusters by topic")
@@ -286,7 +286,7 @@ struct RemovalTests {
         let handler = EmbeddingAtlasMCPServer.handler(tools: AtlasTools(connection: chart.view), log: log.append)
         let arguments = #"{"tool":"chart_remove","arguments":{"chartId":"c1","layoutId":"main"},"expected_name":"Clusters by topic","confirm":true}"#
         _ = await handler.respond(
-            to: #"{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"atlas_delete","arguments":\#(arguments)}}"#)
+            to: #"{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}},"name":"atlas_delete","arguments":\#(arguments)}}"#)
         #expect(log.lines.count == 2)
         let beginning = try #require(try JSONDecoder().decode(Value.self, from: Data(log.lines[0].utf8)).objectValue)
         let ending = try #require(try JSONDecoder().decode(Value.self, from: Data(log.lines[1].utf8)).objectValue)

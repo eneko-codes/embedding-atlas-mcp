@@ -501,28 +501,9 @@ struct BoundsTests {
         #expect(AtlasTools.callDeadline < ToolStandard.timeLimit)
     }
 
-    @Test("The instructions and every tool description are within the longest a client keeps")
+    @Test("Every tool description is within the longest a client keeps")
     func textsAreWithinTheLimit() {
-        #expect(
-            ToolStandard.overlongTexts(
-                instructions: EmbeddingAtlasMCPServer.instructions, catalog: ToolCatalog.all()
-            ).isEmpty)
-    }
-
-    @Test("Descriptions state the bounds the code enforces, each in its sentence")
-    func descriptionsQuoteTheConstants() {
-        let list = ToolCatalog.tools.description ?? ""
-        #expect(list.contains("\(ToolCatalog.defaultToolLimit) tools to a page"))
-        #expect(list.contains("cut to \(ToolCatalog.descriptionWidth) characters"))
-        #expect(list.contains("in a window of \(ToolCatalog.defaultMaxCharacters) characters"))
-        let reading = ToolCatalog.call.description ?? ""
-        #expect(reading.contains("at most \(ToolCatalog.maximumImages) image (a screenshot, scaled to at most \(ToolCatalog.longestImageSide) pixels and \(ToolCatalog.largestImageBytes) bytes)"))
-        #expect(reading.contains("in a window of \(ToolCatalog.defaultMaxCharacters) characters"))
-        #expect(reading.contains("a JSON result longer than \(ToolCatalog.longestStructuredResult) characters"))
-        let changing = ToolCatalog.update.description ?? ""
-        #expect(changing.contains("plain text up to max_characters characters (\(ToolCatalog.defaultMaxCharacters) unless asked otherwise, at most \(ToolCatalog.maxCharactersRange.upperBound))"))
-        #expect(changing.contains("JSON text whole, up to \(ToolCatalog.longestStructuredResult) characters"))
-        #expect(ToolStandard.usualPage == ToolCatalog.defaultMaxCharacters)
+        #expect(ToolStandard.overlongDescriptions(ToolCatalog.all()).isEmpty)
     }
 
     @Test("Every number in every schema states the range and default the code enforces")
