@@ -1,6 +1,6 @@
 # Changing what a view shows
 
-Every change goes through `atlas_update`, which runs the view's own tools that create or change what it shows, or `atlas_delete`, which runs the ones that remove or clear (it needs `expected_name`, the present name of the chart or layout, and `confirm=true`), and it lands in the tab the view relays to: the last one opened. When that is his tab, his screen changes. When the session opened its own tab, he sees the change only through a screenshot or the saved state: say which.
+Every change goes through `atlas_update`, which runs the view's own tools that create or change what it shows, or `atlas_delete`, which runs the ones that remove or clear, and it lands in the tab the view relays to: the last one opened. When that is his tab, his screen changes. When the session opened its own tab, he sees the change only through a screenshot or the saved state: say which.
 
 1. Call the view's own best-practices tool first and follow it.
 2. Read the chart, chart-state and layout schemas from the view before writing a spec, never from memory: they change between versions.

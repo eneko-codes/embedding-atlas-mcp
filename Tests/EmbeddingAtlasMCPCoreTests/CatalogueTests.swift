@@ -87,8 +87,7 @@ struct CatalogueTests {
 
     @Test("No text the model reads names another server")
     func noOtherServerNamed() {
-        var texts = [EmbeddingAtlasMCPServer.instructions]
-        texts += ToolCatalog.all().compactMap(\.description)
+        let texts = ToolCatalog.all().compactMap(\.description)
         for text in texts {
             #expect(!text.contains("-mcp"))
         }

@@ -24,7 +24,7 @@ struct ProtocolTests {
         try decode(line)["error"]?.objectValue?["code"]?.intValue
     }
 
-    @Test("server/discover names the server, its version, its tools capability and its instructions")
+    @Test("server/discover names the server, its version, its tools capability")
     func discoverDescribesServer() async throws {
         let reply = await handler().respond(
             to: #"{"jsonrpc":"2.0","id":0,"method":"server/discover","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}}}}"#)
@@ -33,7 +33,7 @@ struct ProtocolTests {
         #expect(serverInfo?["name"]?.stringValue == EmbeddingAtlasMCPServer.name)
         #expect(serverInfo?["version"]?.stringValue == EmbeddingAtlasMCPServer.version)
         #expect(body["supportedVersions"] == .array(MCPHandler.supportedVersions.map { .string($0) }))
-        #expect(body["instructions"]?.stringValue == EmbeddingAtlasMCPServer.instructions)
+        #expect(body["instructions"] == nil)
         #expect(body["capabilities"]?.objectValue?["tools"]?.objectValue?["listChanged"]?.boolValue == false)
     }
 

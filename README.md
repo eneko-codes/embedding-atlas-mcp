@@ -14,11 +14,11 @@ Not affiliated with or endorsed by Apple Inc.
 
 | Tool | Effect | What it does |
 |---|---|---|
-| `atlas_status` | read | Checks whether an Embedding Atlas view answers on this Mac at 127.0.0.1, and what state it is in. Sends the view two requests that change nothing: its metadata file, and a listing of its tools, to learn whether a browser tab is connected. |
-| `atlas_list_tools` | read | Lists the tools the running view offers itself (data schema, read-only SQL, charts, layouts, column styles, app state, screenshots), or reads one of them whole with name. Asks the view for its tool list, which the view answers from the browser tab that has it open. |
-| `atlas_call` | read | Calls one of the view's own tools that only reads (schema, read-only SQL, chart and layout specs, app state, screenshots) in the browser tab the view relays to, and returns what it answers. Changes nothing in the view. First checks that the port answers as an Embedding Atlas view. |
-| `atlas_update` | update | Calls one of the view's own tools that creates or changes what the view shows (a chart, a layout, the order of the layouts, the current layout, a column style) in the browser tab the view relays to, which may be the person's own screen. Setting a spec, a state, a style or an order replaces the earlier one, and the view keeps no history. First checks that the port answers as an Embedding Atlas view. |
-| `atlas_delete` | delete | Calls one of the view's own tools that removes or clears something (a chart, a layout, a chart's state) in the browser tab the view relays to, which may be the person's own screen. This server cannot undo it, and the view keeps no history. Before sending the call it reads the object's present name from the view's own list tool (chart_list or layout_list), given the arguments of the call that the list tool takes and list_arguments, and after a removal it reads the list again to say whether the object is still there; a clear is not read back. |
+| `atlas_status` | read | Checks whether an Embedding Atlas view answers on this Mac and what state it is in. |
+| `atlas_list_tools` | read | Lists the tools the running Embedding Atlas view offers, or reads one of them in full. |
+| `atlas_call` | read | Calls one of the view's own tools that only reads, in the browser tab the view relays to. |
+| `atlas_update` | update | Calls one of the view's own tools that creates or changes a chart, layout or column style in the view's browser tab. |
+| `atlas_delete` | delete | Calls one of the view's own tools that removes or clears a chart, layout or chart state in the view's browser tab. |
 
 The view's own tools run inside a browser tab that has the view open. With no tab there is nothing to call, with several the view relays to the last one opened, and a tab in the background stalls on queries and screenshots. An exported site has no MCP endpoint. A view must have been started with the command line tool's MCP option.
 
