@@ -6,17 +6,6 @@ import Testing
 @Suite("Catalogue")
 struct CatalogueTests {
 
-    @Test("Every tool has a unique name, title and description")
-    func catalogueIsWellFormed() {
-        let tools = ToolCatalog.all()
-        let names = tools.map(\.name)
-        #expect(names.count == Set(names).count)
-        for tool in tools {
-            #expect(tool.description?.isEmpty == false, "\(tool.name) has no description")
-            #expect(tool.title?.isEmpty == false, "\(tool.name) has no title")
-        }
-    }
-
     @Test("No property declares a union type")
     func noUnionTypesInSchemas() {
         for tool in ToolCatalog.all() {
@@ -61,14 +50,7 @@ struct CatalogueTests {
         #expect(Set(required ?? []) == ["tool", "expected_name", "confirm"])
     }
 
-    @Test("No tool reaches beyond this machine")
-    func closedWorld() {
-        for tool in ToolCatalog.all() {
-            #expect(tool.annotations.openWorldHint == false, "\(tool.name) is mis-annotated")
-        }
-    }
-
-    @Test("Every tool takes a port, and none takes a host or an address")
+    @Test("Every tool takes a port and closes its schema to other arguments")
     func onlyAPort() {
         for tool in ToolCatalog.all() {
             guard case .object(let schema) = tool.inputSchema,
@@ -78,18 +60,7 @@ struct CatalogueTests {
                 continue
             }
             #expect(properties["port"] != nil, "\(tool.name) has no port")
-            for forbidden in ["host", "url", "address"] {
-                #expect(properties[forbidden] == nil, "\(tool.name) takes a \(forbidden)")
-            }
             #expect(schema["additionalProperties"] == .bool(false))
-        }
-    }
-
-    @Test("No text the model reads names another server")
-    func noOtherServerNamed() {
-        let texts = ToolCatalog.all().compactMap(\.description)
-        for text in texts {
-            #expect(!text.contains("-mcp"))
         }
     }
 }

@@ -42,7 +42,7 @@ Every call is logged to `~/Library/Logs/codes.eneko.mcp/embedding-atlas-mcp-<dat
 
 ### Requirements
 
-- macOS 26 or later on Apple silicon.
+- macOS 27.3 or later on Apple silicon.
 - Swift 6 or later (Xcode ships it).
 - A view served by the `embedding-atlas` command line tool with its MCP option, reachable on this Mac at `127.0.0.1`.
 
