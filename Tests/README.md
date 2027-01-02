@@ -2,7 +2,7 @@
 
 Every test runs against invented data: `FakeView` and `ChartView`, views held in memory, `Pictures`, invented images, and `LoopbackServer`, a socket on 127.0.0.1 inside the test process that serves invented bytes. Nothing reaches a real view.
 
-- `ProtocolTests`: the MCP wire protocol of this server, JSON text in and out.
+- `ProtocolTests`: the identity this server gives itself and a tool call, JSON text in and out.
 - `ToolsTests`: each tool end to end.
 - `RemovalTests`: `atlas_delete`, the doors, the object names in results and in the log, and which view tools read, change or remove.
 - `LoopbackTests`: the server reaches 127.0.0.1 and nothing else, and a redirect is not followed.

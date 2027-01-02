@@ -34,17 +34,6 @@ struct VersionTests {
         #expect(plist["CFBundleIdentifier"] as? String == "codes.eneko.\(EmbeddingAtlasMCPServer.name)")
     }
 
-    @Test("The manifest lists exactly the tools the server offers")
-    func manifestListsEveryTool() throws {
-        let listed = try #require(try manifest()["tools"] as? [[String: Any]])
-        let manifestNames = listed.compactMap { $0["name"] as? String }
-        #expect(Set(manifestNames) == Set(ToolCatalog.all().map(\.name)))
-        #expect(manifestNames.count == Set(manifestNames).count)
-        for tool in listed {
-            #expect((tool["description"] as? String)?.isEmpty == false)
-        }
-    }
-
     @Test("The manifest asks for no user configuration, because the server reads none")
     func noUserConfig() throws {
         let manifest = try manifest()

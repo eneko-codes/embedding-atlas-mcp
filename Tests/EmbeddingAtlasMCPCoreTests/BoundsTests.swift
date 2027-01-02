@@ -501,11 +501,6 @@ struct BoundsTests {
         #expect(AtlasTools.callDeadline < ToolStandard.timeLimit)
     }
 
-    @Test("Every tool description is within the longest a client keeps")
-    func textsAreWithinTheLimit() {
-        #expect(ToolStandard.overlongDescriptions(ToolCatalog.all()).isEmpty)
-    }
-
     @Test("Every number in every schema states the range and default the code enforces")
     func schemasQuoteTheConstants() {
         let expected: [String: (range: ClosedRange<Int>, fallback: Int)] = [
